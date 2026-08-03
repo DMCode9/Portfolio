@@ -50,48 +50,34 @@ const appsData = [
   {
     id: 'hairetismoi',
     title: 'Χαιρετισμοί της Θεοτόκου',
-    platforms: ['ios', 'android'],
+    platforms: ['github'],
     icon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c9/35/dc/c935dc0f-4b42-8d43-936b-3fe6aa129f46/AppIcon-0-1x_U007ephone-0-0-0-1-0-85-220-0.png/256x256bb.png',
     featured: true,
     description: 'Οι τέσσερις στάσεις των Χαιρετισμών της Παναγίας και ο Ακάθιστος Ύμνος σε γραπτή και ηχητική μορφή.',
     links: {
-      ios: 'https://apps.apple.com/gr/app/%CF%87%CE%B1%CE%B9%CF%81%CE%B5%CF%84%CE%B9%CF%83%CE%BC%CE%BF%CE%AF-%CF%84%CE%B7%CF%82-%CE%B8%CE%B5%CE%BF%CF%84%CF%8C%CE%BA%CE%BF%CF%85/id6736644976',
-      android: 'https://play.google.com/store/apps/details?id=com.werilapps.xairetismoi&hl=el'
+      github: 'https://github.com/DMCode9/Xairetismoi/releases/latest'
     }
   },
   {
     id: 'agenda',
-    title: 'Ατζέντα - Εορτολόγιο',
-    platforms: ['ios', 'android'],
-    icon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a6/90/0b/a6900b92-63d8-7382-a9a8-fa6db96e2039/AppIcon-0-1x_U007ephone-0-1-85-220-0.png/256x256bb.png',
+    title: 'Ατζέντα',
+    platforms: ['github'],
+    icon: 'https://lh3.googleusercontent.com/T7L2wtBWreuZlUBiuaJDyG-MjTydzBwv7m4dS1p3GpaOOfWMcTF75IWLHb1qTEUvlo1CHLlTeiwQVd-rOWWJCNU',
     featured: true,
     description: 'Περιλαμβάνει ημεροδείκτη, εορτολόγιο, εορτές/γενέθλια επαφών, νηστειοδρόμιο, σημειωματάριο, widgets και πολλά άλλα.',
     links: {
-      ios: 'https://apps.apple.com/us/app/%CE%B1%CF%84%CE%B6%CE%AD%CE%BD%CF%84%CE%B1-%CE%B5%CE%BF%CF%81%CF%84%CE%BF%CE%BB%CF%8C%CE%B3%CE%B9%CE%BF/id6535685895',
-      android: 'https://play.google.com/store/apps/details?id=com.werilapps.agenda&hl=el'
-    }
-  },
-  {
-    id: 'namedaybook',
-    title: 'NameDayBook',
-    platforms: ['ios', 'android'],
-    icon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ef/cd/f4/efcdf49b-43aa-4d88-9063-699571c2ce02/AppIcon-0-1x_U007ephone-0-1-85-220-0.png/256x256bb.png',
-    featured: false,
-    description: 'An English-language Orthodox calendar application. Features daily commemorations of saints, name days in English, clear fasting rules, Easter date calculator and more.',
-    links: {
-      ios: 'https://apps.apple.com/gr/app/namedaybook-orthodox-calendar/id6749623447',
-      android: 'https://play.google.com/store/apps/details?id=com.werilapps.ndb&hl=el'
+      github: 'https://github.com/DMCode9/Agenda/releases/tag/apk'
     }
   },
   {
     id: 'eortologio',
-    title: 'Γιορτές - Ελληνικό Εορτολόγιο',
-    platforms: ['android'],
+    title: 'Γιορτές',
+    platforms: ['github'],
     icon: 'https://play-lh.googleusercontent.com/cdp4TRFFY9yJUe0SCsi8HwFlCEKdbtPlYTi7DVWQD0fkqG5bOddB1hrlmop64hI5FLgVar9Bw6QEB3VGoEG_3w=s256',
     featured: false,
     description: 'Παρέχει άμεση ενημέρωση για τις γιορτές της ημέρας, υπενθυμίσεις γενεθλίων/εορτών επαφών, αργίες και παγκόσμιες ημέρες',
     links: {
-      android: 'https://play.google.com/store/apps/details?id=com.werilapps.eortologio&hl=el'
+      github: 'https://github.com/DMCode9/Giortes/releases/latest'
     }
   }
 ];
@@ -172,6 +158,12 @@ function getBadgesHtml(platforms) {
         <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.702z"/>
       </svg>`;
       badgeText = 'iOS';
+    } else if (platform === 'github') {
+      badgeClass = 'badge-github';
+      badgeIcon = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+        <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0004.5511-.4482.9997-.9993.9997zm-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5515 0 .9997.4482.9997.9993 0 .5511-.4482.9997-.9997.9997zm11.4045-6.02l1.9973-3.4592a.416.416 0 0 0-.1521-.5676.416.416 0 0 0-.5676.1521l-2.0223 3.503C15.5902 8.244 13.8533 7.85 12 7.85s-3.5902.394-5.1367 1.1004L4.841 5.4475a.416.416 0 0 0-.5676-.1521.416.416 0 0 0-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3436-4.1021-2.6892-7.5743-6.1185-9.4396z"/>
+      </svg>`;
+      badgeText = 'APK';
     }
     return `<span class="slide-badge ${badgeClass}">${badgeIcon} ${badgeText}</span>`;
   }).join('');
@@ -209,6 +201,17 @@ function getButtonsHtml(app) {
           <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
         </svg>
         ${app.actionText || 'Άνοιγμα PWA'}
+      </a>
+    `;
+  }
+  
+  if (app.links.github) {
+    html += `
+      <a href="${app.links.github}" target="_blank" rel="noopener noreferrer" class="slide-action-btn btn-github">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        ${app.actionText || 'GitHub Release'}
       </a>
     `;
   }
@@ -421,7 +424,12 @@ function setupFilters() {
       const cards = document.querySelectorAll('.app-card');
       
       cards.forEach(card => {
-        if (filterValue === 'all' || card.dataset.type.split(' ').includes(filterValue)) {
+        const cardTypes = card.dataset.type.split(' ');
+        const isMatch = filterValue === 'all' || 
+                        cardTypes.includes(filterValue) || 
+                        (filterValue === 'android' && cardTypes.includes('github'));
+                        
+        if (isMatch) {
           card.classList.remove('hidden');
         } else {
           card.classList.add('hidden');
