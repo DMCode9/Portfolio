@@ -58,52 +58,20 @@ const appsData = [
       github: 'https://github.com/DMCode9/Xairetismoi/releases/latest',
       ipa: 'https://github.com/DMCode9/xairetismoi_ios/releases'
     }
-  },
-  {
-    id: 'agenda',
-    title: 'Ατζέντα',
-    platforms: ['github'],
-    icon: 'https://lh3.googleusercontent.com/T7L2wtBWreuZlUBiuaJDyG-MjTydzBwv7m4dS1p3GpaOOfWMcTF75IWLHb1qTEUvlo1CHLlTeiwQVd-rOWWJCNU',
-    featured: true,
-    description: 'Περιλαμβάνει ημεροδείκτη, εορτολόγιο, εορτές/γενέθλια επαφών, νηστειοδρόμιο, σημειωματάριο, widgets και πολλά άλλα.',
-    links: {
-      github: 'https://github.com/DMCode9/Agenda/releases/tag/apk'
-    }
-  },
-  {
-    id: 'eortologio',
-    title: 'Γιορτές',
-    platforms: ['github'],
-    icon: 'https://play-lh.googleusercontent.com/cdp4TRFFY9yJUe0SCsi8HwFlCEKdbtPlYTi7DVWQD0fkqG5bOddB1hrlmop64hI5FLgVar9Bw6QEB3VGoEG_3w=s256',
-    featured: false,
-    description: 'Παρέχει άμεση ενημέρωση για τις γιορτές της ημέρας, υπενθυμίσεις γενεθλίων/εορτών επαφών, αργίες και παγκόσμιες ημέρες',
-    links: {
-      github: 'https://github.com/DMCode9/Giortes/releases/latest'
-    }
   }
 ];
 
 // Document Elements
-const carouselTrack = document.getElementById('carousel-track');
-const carouselNav = document.getElementById('carousel-nav');
-const prevBtn = document.querySelector('.prev-btn');
-const nextBtn = document.querySelector('.next-btn');
 const appsGrid = document.getElementById('apps-grid');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const themeToggle = document.getElementById('theme-toggle');
-
-// State Variables
-let currentSlideIndex = 0;
-let featuredApps = [];
-let carouselInterval = null;
 
 // Initialization
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   setupAppsGallery();
-  setupCarousel();
   setupFilters();
-  setupAutoplay();
+  initChristmasDecorations();
 });
 
 // --- Theme Management ---
@@ -263,162 +231,6 @@ function setupAppsGallery() {
   });
 }
 
-// --- Dynamic Rendering & Logic: Carousel ---
-function setupCarousel() {
-  featuredApps = appsData.filter(app => app.featured);
-  
-  if (featuredApps.length === 0) {
-    document.querySelector('.carousel-section').style.display = 'none';
-    return;
-  }
-
-  carouselTrack.innerHTML = '';
-  carouselNav.innerHTML = '';
-
-  featuredApps.forEach((app, index) => {
-    // Create Slide
-    const slide = document.createElement('div');
-    slide.className = 'carousel-slide';
-    slide.dataset.index = index;
-
-    slide.innerHTML = `
-      <div>
-        <div class="slide-header">
-          <div class="slide-icon">${getIconHtml(app.icon)}</div>
-          <div class="slide-title-area">
-            <h3>${app.title}</h3>
-            <div class="slide-badges-container">${getBadgesHtml(app.platforms)}</div>
-          </div>
-        </div>
-        <p class="slide-body">${app.description}</p>
-      </div>
-      <div class="slide-footer">
-        ${getButtonsHtml(app)}
-      </div>
-    `;
-    
-    carouselTrack.appendChild(slide);
-
-    // Create Dot Indicator
-    const indicator = document.createElement('button');
-    indicator.className = 'carousel-indicator';
-    if (index === 0) indicator.classList.add('active');
-    indicator.ariaLabel = `Μετάβαση στη διαφάνεια ${index + 1}`;
-    indicator.addEventListener('click', () => {
-      currentSlideIndex = index;
-      updateCarousel();
-      resetAutoplay();
-    });
-    carouselNav.appendChild(indicator);
-  });
-
-  // Navigation Arrows Event Listeners
-  prevBtn.addEventListener('click', () => {
-    currentSlideIndex = (currentSlideIndex - 1 + featuredApps.length) % featuredApps.length;
-    updateCarousel();
-    resetAutoplay();
-  });
-
-  nextBtn.addEventListener('click', () => {
-    currentSlideIndex = (currentSlideIndex + 1) % featuredApps.length;
-    updateCarousel();
-    resetAutoplay();
-  });
-
-  setupSwipeSupport();
-  updateCarousel();
-}
-
-function updateCarousel() {
-  const slides = document.querySelectorAll('.carousel-slide');
-  const indicators = document.querySelectorAll('.carousel-indicator');
-  const total = featuredApps.length;
-
-  slides.forEach((slide, idx) => {
-    slide.classList.remove('active', 'prev', 'next', 'hidden-left', 'hidden-right');
-    
-    if (idx === currentSlideIndex) {
-      slide.classList.add('active');
-    } else if (idx === (currentSlideIndex - 1 + total) % total) {
-      slide.classList.add('prev');
-    } else if (idx === (currentSlideIndex + 1) % total) {
-      slide.classList.add('next');
-    } else {
-      const diff = idx - currentSlideIndex;
-      if (diff < 0 || (currentSlideIndex === 0 && idx === total - 1)) {
-        slide.classList.add('hidden-left');
-      } else {
-        slide.classList.add('hidden-right');
-      }
-    }
-  });
-
-  indicators.forEach((indicator, idx) => {
-    indicator.classList.toggle('active', idx === currentSlideIndex);
-  });
-}
-
-// --- Swipe Support for Carousel ---
-function setupSwipeSupport() {
-  const container = document.querySelector('.carousel-container');
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let touchEndX = 0;
-  let touchEndY = 0;
-  
-  container.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].clientX;
-    touchStartY = e.changedTouches[0].clientY;
-  }, { passive: true });
-  
-  container.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].clientX;
-    touchEndY = e.changedTouches[0].clientY;
-    handleSwipe();
-  }, { passive: true });
-  
-  function handleSwipe() {
-    const swipeThreshold = 50; // Minimum horizontal distance in pixels
-    const verticalThreshold = 30; // Maximum vertical distance to prevent scroll-interference
-    
-    const diffX = touchStartX - touchEndX;
-    const diffY = touchStartY - touchEndY;
-    
-    // Only trigger slide transition if horizontal swipe is prominent and vertical drag is minimal
-    if (Math.abs(diffX) > swipeThreshold && Math.abs(diffY) < verticalThreshold) {
-      if (diffX > 0) {
-        // Swiped left -> Next slide
-        currentSlideIndex = (currentSlideIndex + 1) % featuredApps.length;
-      } else {
-        // Swiped right -> Previous slide
-        currentSlideIndex = (currentSlideIndex - 1 + featuredApps.length) % featuredApps.length;
-      }
-      updateCarousel();
-      resetAutoplay();
-    }
-  }
-}
-
-// --- Autoplay Carousel ---
-function setupAutoplay() {
-  carouselInterval = setInterval(() => {
-    currentSlideIndex = (currentSlideIndex + 1) % featuredApps.length;
-    updateCarousel();
-  }, 5000);
-
-  const container = document.querySelector('.carousel-container');
-  container.addEventListener('mouseenter', () => clearInterval(carouselInterval));
-  container.addEventListener('mouseleave', () => {
-    clearInterval(carouselInterval);
-    setupAutoplay();
-  });
-}
-
-function resetAutoplay() {
-  clearInterval(carouselInterval);
-  setupAutoplay();
-}
-
 // --- Filtering System ---
 function setupFilters() {
   filterBtns.forEach(btn => {
@@ -448,4 +260,167 @@ function setupFilters() {
       });
     });
   });
+}
+
+// --- Seasonal Christmas Decorations (Dec 6 - Jan 6) ---
+function isChristmasSeason(date = new Date()) {
+  const month = date.getMonth(); // 0 = Jan, 11 = Dec
+  const day = date.getDate();
+  return (month === 11 && day >= 6) || (month === 0 && day <= 6);
+}
+
+function initChristmasDecorations() {
+  if (!isChristmasSeason()) return;
+
+  document.documentElement.classList.add('christmas-season');
+
+  // 1. Warm Christmas garland with fairy lights, baubles, and holly/mistletoe
+  const garland = document.createElement('div');
+  garland.className = 'christmas-garland';
+  garland.setAttribute('aria-hidden', 'true');
+
+  const wire = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  wire.setAttribute('class', 'garland-wire');
+  wire.setAttribute('viewBox', '0 0 1200 24');
+  wire.setAttribute('preserveAspectRatio', 'none');
+  wire.innerHTML = `<path d="M0,4 Q150,20 300,4 T600,4 T900,4 T1200,4" fill="none" stroke="rgba(22, 101, 52, 0.55)" stroke-width="2.5"/>`;
+  garland.appendChild(wire);
+
+  const baubleColors = [
+    { fill: '#dc2626', shine: '#fca5a5' }, // Crimson Red
+    { fill: '#d97706', shine: '#fde68a' }, // Warm Gold
+    { fill: '#15803d', shine: '#86efac' }, // Pine Green
+    { fill: '#2563eb', shine: '#93c5fd' }  // Royal Blue
+  ];
+
+  const slotCount = window.innerWidth < 600 ? 11 : 21;
+  for (let i = 0; i < slotCount; i++) {
+    const item = document.createElement('div');
+    item.className = 'garland-item';
+
+    if (i % 4 === 0) {
+      // Holly sprig (Γκι) with serrated leaves and berries
+      item.innerHTML = `
+        <svg class="garland-holly" viewBox="0 0 52 40">
+          <g transform="translate(26 16) rotate(-28)">
+            <path d="M0,0 C-5,-3 -9,-1 -12,-5 C-14,-2 -18,-3 -22,0 C-18,3 -14,2 -12,5 C-9,1 -5,3 0,0 Z" fill="#15803d"/>
+            <line x1="-2" y1="0" x2="-19" y2="0" stroke="#86efac" stroke-width="0.9" opacity="0.65"/>
+          </g>
+          <g transform="translate(26 16) rotate(24)">
+            <path d="M0,0 C5,-3 9,-1 12,-5 C14,-2 18,-3 22,0 C18,3 14,2 12,5 C9,1 5,3 0,0 Z" fill="#166534"/>
+            <line x1="2" y1="0" x2="19" y2="0" stroke="#86efac" stroke-width="0.9" opacity="0.65"/>
+          </g>
+          <g transform="translate(26 16) rotate(88)">
+            <path d="M0,0 C4,-3 8,-1 10,-4 C12,-1 15,-2 18,0 C15,2 12,1 10,4 C8,1 4,3 0,0 Z" fill="#14532d"/>
+          </g>
+          <circle cx="23.5" cy="18" r="3.2" fill="#dc2626"/>
+          <circle cx="28.5" cy="18" r="3.2" fill="#dc2626"/>
+          <circle cx="26" cy="14" r="3.3" fill="#ef4444"/>
+          <circle cx="25" cy="13" r="0.9" fill="#fecaca"/>
+          <circle cx="22.5" cy="17" r="0.8" fill="#fecaca"/>
+          <circle cx="27.5" cy="17" r="0.8" fill="#fecaca"/>
+        </svg>
+      `;
+    } else if (i % 4 === 2) {
+      // Christmas Bauble (Μπάλα Χριστουγέννων)
+      const color = baubleColors[Math.floor(i / 4) % baubleColors.length];
+      item.innerHTML = `
+        <svg class="garland-bauble" viewBox="0 0 32 44">
+          <line x1="16" y1="0" x2="16" y2="8" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="12" y="8" width="8" height="4" rx="1.5" fill="#fbbf24"/>
+          <circle cx="16" cy="24" r="12" fill="${color.fill}"/>
+          <ellipse cx="12" cy="19" rx="3.5" ry="5" transform="rotate(-25 12 19)" fill="${color.shine}" opacity="0.55"/>
+        </svg>
+      `;
+    } else if (i % 4 === 3) {
+      // Hanging Golden Star + Warm Fairy Light
+      item.innerHTML = `
+        <span class="garland-fairy"></span>
+        <svg class="garland-star" viewBox="0 0 24 28">
+          <line x1="12" y1="0" x2="12" y2="6" stroke="#94a3b8" stroke-width="1.2"/>
+          <polygon points="12,5 14.2,10.5 20,11 15.6,14.8 17,20.5 12,17.4 7,20.5 8.4,14.8 4,11 9.8,10.5" fill="#fbbf24" stroke="#f59e0b" stroke-width="0.8"/>
+        </svg>
+      `;
+    } else {
+      // Warm twinkling fairy light
+      const fairy = document.createElement('span');
+      fairy.className = 'garland-fairy';
+      item.appendChild(fairy);
+    }
+
+    garland.appendChild(item);
+  }
+  document.body.appendChild(garland);
+
+  // 1b. Festive corner holly & bauble accent on the Hero Banner card
+  const heroBanner = document.querySelector('.hero-banner');
+  if (heroBanner) {
+    const cornerOrnament = document.createElement('div');
+    cornerOrnament.className = 'hero-corner-ornament';
+    cornerOrnament.setAttribute('aria-hidden', 'true');
+    cornerOrnament.innerHTML = `
+      <svg viewBox="0 0 80 72">
+        <g transform="translate(52 18) rotate(-25)">
+          <path d="M0,0 C-7,-4 -12,-1 -16,-6 C-19,-2 -24,-4 -30,0 C-24,4 -19,2 -16,6 C-12,1 -7,4 0,0 Z" fill="#15803d"/>
+          <line x1="-3" y1="0" x2="-26" y2="0" stroke="#86efac" stroke-width="1" opacity="0.6"/>
+        </g>
+        <g transform="translate(52 18) rotate(35)">
+          <path d="M0,0 C6,-4 11,-1 14,-5 C17,-2 22,-3 26,0 C22,3 17,2 14,5 C11,1 6,4 0,0 Z" fill="#166534"/>
+          <line x1="3" y1="0" x2="22" y2="0" stroke="#86efac" stroke-width="1" opacity="0.6"/>
+        </g>
+        <line x1="48" y1="20" x2="48" y2="34" stroke="#94a3b8" stroke-width="1.4"/>
+        <rect x="44" y="33" width="8" height="4" rx="1.5" fill="#fbbf24"/>
+        <circle cx="48" cy="49" r="12" fill="#dc2626"/>
+        <ellipse cx="44" cy="44" rx="3.2" ry="4.8" transform="rotate(-25 44 44)" fill="#fca5a5" opacity="0.55"/>
+        <circle cx="49" cy="20" r="3.4" fill="#dc2626"/>
+        <circle cx="55" cy="20" r="3.4" fill="#dc2626"/>
+        <circle cx="52" cy="15.5" r="3.5" fill="#ef4444"/>
+        <circle cx="51" cy="14.5" r="1" fill="#fecaca"/>
+      </svg>
+    `;
+    heroBanner.appendChild(cornerOrnament);
+  }
+
+  // 2. Santa hat on the brand logo
+  const brand = document.querySelector('.brand');
+  if (brand) {
+    const hat = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    hat.setAttribute('viewBox', '0 0 64 64');
+    hat.setAttribute('class', 'christmas-hat');
+    hat.setAttribute('aria-hidden', 'true');
+    hat.innerHTML = `
+      <path d="M12 42 C16 18, 36 8, 52 22 C44 26, 40 32, 44 42 Z" fill="#dc2626"/>
+      <rect x="8" y="38" width="40" height="10" rx="5" fill="#f8fafc"/>
+      <circle cx="53" cy="23" r="6" fill="#f8fafc"/>
+    `;
+    brand.appendChild(hat);
+  }
+
+  // 3. Gentle snowfall (skipped automatically via CSS if prefers-reduced-motion)
+  const snowContainer = document.createElement('div');
+  snowContainer.className = 'snow-container';
+  snowContainer.setAttribute('aria-hidden', 'true');
+
+  const flakeCount = window.innerWidth < 600 ? 18 : 32;
+  for (let i = 0; i < flakeCount; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'snowflake';
+    const size = (Math.random() * 4 + 3).toFixed(1);
+    const left = (Math.random() * 100).toFixed(2);
+    const duration = (Math.random() * 7 + 8).toFixed(2);
+    const delay = (Math.random() * -12).toFixed(2);
+    const drift = ((Math.random() - 0.5) * 40).toFixed(1);
+    const opacity = (Math.random() * 0.45 + 0.35).toFixed(2);
+
+    flake.style.width = `${size}px`;
+    flake.style.height = `${size}px`;
+    flake.style.left = `${left}%`;
+    flake.style.opacity = opacity;
+    flake.style.animationDuration = `${duration}s`;
+    flake.style.animationDelay = `${delay}s`;
+    flake.style.setProperty('--drift', `${drift}px`);
+
+    snowContainer.appendChild(flake);
+  }
+  document.body.appendChild(snowContainer);
 }

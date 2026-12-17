@@ -60,42 +60,43 @@
   </header>
 
   <main class="main-content">
-    <!-- Featured Apps Carousel -->
-    <section class="carousel-section" aria-label="Επιλεγμένες Εφαρμογές">
-      <div class="section-header">
-        <h2 class="section-title">Επιλεγμένες Εφαρμογές</h2>
-      </div>
-      
-      <div class="carousel-container">
-        <!-- Navigation Buttons -->
-        <button class="carousel-btn prev-btn" aria-label="Προηγούμενη εφαρμογή">
-          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-        
-        <button class="carousel-btn next-btn" aria-label="Επόμενη εφαρμογή">
-          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-
-        <!-- Slides Wrapper -->
-        <div class="carousel-track-container">
-          <div class="carousel-track" id="carousel-track">
-            <!-- Dynamic slides will be inserted here by main.js -->
+    <!-- Hero Banner (Simera Spotlight) -->
+    <section class="hero-banner" aria-label="Εφαρμογή Σήμερα">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h2 class="hero-title">
+            <span class="lead-text">Το εορτολόγιο του αύριο...</span>
+            <span class="brand-highlight">Σήμερα</span>
+          </h2>
+          <p class="hero-sub">Όλα όσα χρειάζεσαι για τη μέρα σου — offline, δωρεάν, χωρίς ίχνος διαφήμισης.</p>
+          <div class="hero-cta">
+            <a class="hero-btn-primary" href="https://dmcode9.github.io/Simera/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span><small>Επίσημη Σελίδα</small><b>Ανακάλυψε το Σήμερα</b></span>
+            </a>
+            <span class="hero-note"><b>Κλειστή Beta σε εξέλιξη.</b> Σταδιακή διάθεση στο Google Play για Android.</span>
           </div>
         </div>
-
-        <!-- Indicators -->
-        <div class="carousel-nav" id="carousel-nav">
-          <!-- Dynamic indicator dots will be inserted here -->
+        <div class="hero-stage" aria-hidden="true">
+          <div class="hero-orb"></div>
+          <div class="hero-phone">
+            <div class="hero-screen">
+              <img src="https://dmcode9.github.io/Simera/icon.png" alt="" />
+              <div class="hero-screen-title">Σήμερα</div>
+            </div>
+          </div>
+          <div class="hero-float a"><span class="tag">ΔΩΡΕΑΝ</span><span>για πάντα</span></div>
+          <div class="hero-float b"><span class="tag">ΜΗΔΕΝ</span><span>Διαφημίσεις &amp; Trackers</span></div>
         </div>
       </div>
     </section>
 
     <!-- Filters Section -->
-    <section class="gallery-section">
+    <section class="gallery-section" id="all-apps">
       <div class="gallery-header-bar">
         <h2 class="section-title">Όλες οι Εφαρμογές</h2>
         
